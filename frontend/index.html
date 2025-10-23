@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inverse Cooking - Recipe Generator</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-utensils"></i>
+                    <h1>Inverse Cooking</h1>
+                </div>
+                <p class="tagline">Turn your food photos into delicious recipes</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Upload Section -->
+            <section class="upload-section" id="uploadSection">
+                <div class="upload-container">
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-content">
+                            <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                            <h2>Upload Your Food Image</h2>
+                            <p>Drag and drop an image here, or click to browse</p>
+                            <input type="file" id="imageInput" accept="image/*" hidden>
+                            <button class="upload-btn" id="uploadBtn">
+                                <i class="fas fa-plus"></i>
+                                Choose Image
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Image Preview -->
+                    <div class="image-preview" id="imagePreview" style="display: none;">
+                        <img id="previewImg" src="" alt="Preview">
+                        <div class="image-actions">
+                            <button class="btn btn-primary" id="analyzeBtn">
+                                <i class="fas fa-magic"></i>
+                                Generate Recipe
+                            </button>
+                            <button class="btn btn-secondary" id="changeImageBtn">
+                                <i class="fas fa-sync-alt"></i>
+                                Change Image
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Loading Section -->
+            <section class="loading-section" id="loadingSection" style="display: none;">
+                <div class="loading-container">
+                    <div class="loading-spinner">
+                        <div class="spinner"></div>
+                    </div>
+                    <h3>Analyzing your image...</h3>
+                    <p id="loadingText">Using AI to identify ingredients and generate recipe</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <div class="results-container">
+                    <!-- Image Analysis Results -->
+                    <div class="analysis-card">
+                        <h3><i class="fas fa-search"></i> Image Analysis</h3>
+                        <div class="analysis-content">
+                            <div class="detected-food">
+                                <span class="label">Detected Food:</span>
+                                <span class="value" id="detectedFood">-</span>
+                                <span class="confidence" id="confidence">-</span>
+                            </div>
+                            <div class="detected-ingredients">
+                                <span class="label">Ingredients Found:</span>
+                                <div class="ingredients-list" id="ingredientsList"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recipe Card -->
+                    <div class="recipe-card">
+                        <div class="recipe-header">
+                            <h2 id="recipeTitle">Recipe Title</h2>
+                            <div class="recipe-meta">
+                                <div class="meta-item">
+                                    <i class="fas fa-clock"></i>
+                                    <span id="totalTime">45 min</span>
+                                </div>
+                                <div class="meta-item">
+                                    <i class="fas fa-users"></i>
+                                    <span id="servings">4 servings</span>
+                                </div>
+                                <div class="meta-item">
+                                    <i class="fas fa-signal"></i>
+                                    <span id="difficulty">Medium</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="recipe-description">
+                            <p id="recipeDescription">Recipe description will appear here...</p>
+                        </div>
+
+                        <div class="recipe-content">
+                            <!-- Ingredients -->
+                            <div class="ingredients-section">
+                                <h3><i class="fas fa-list"></i> Ingredients</h3>
+                                <ul class="ingredients-list" id="recipeIngredients">
+                                    <!-- Ingredients will be populated here -->
+                                </ul>
+                            </div>
+
+                            <!-- Instructions -->
+                            <div class="instructions-section">
+                                <h3><i class="fas fa-clipboard-list"></i> Instructions</h3>
+                                <ol class="instructions-list" id="recipeInstructions">
+                                    <!-- Instructions will be populated here -->
+                                </ol>
+                            </div>
+
+                            <!-- Additional Info -->
+                            <div class="additional-info">
+                                <div class="nutrition-info">
+                                    <h4><i class="fas fa-heartbeat"></i> Nutrition (per serving)</h4>
+                                    <div class="nutrition-grid" id="nutritionInfo">
+                                        <!-- Nutrition info will be populated here -->
+                                    </div>
+                                </div>
+
+                                <div class="tips-section">
+                                    <h4><i class="fas fa-lightbulb"></i> Tips</h4>
+                                    <ul class="tips-list" id="recipeTips">
+                                        <!-- Tips will be populated here -->
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="recipe-actions">
+                            <button class="btn btn-primary" id="saveRecipeBtn">
+                                <i class="fas fa-bookmark"></i>
+                                Save Recipe
+                            </button>
+                            <button class="btn btn-secondary" id="shareRecipeBtn">
+                                <i class="fas fa-share"></i>
+                                Share
+                            </button>
+                            <button class="btn btn-outline" id="tryAnotherBtn">
+                                <i class="fas fa-redo"></i>
+                                Try Another Image
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Error Section -->
+            <section class="error-section" id="errorSection" style="display: none;">
+                <div class="error-container">
+                    <i class="fas fa-exclamation-triangle error-icon"></i>
+                    <h3>Oops! Something went wrong</h3>
+                    <p id="errorMessage">Unable to process your image. Please try again.</p>
+                    <button class="btn btn-primary" id="retryBtn">
+                        <i class="fas fa-redo"></i>
+                        Try Again
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <p>&copy; 2025 Inverse Cooking. Powered by AI & Computer Vision.</p>
+                <div class="tech-stack">
+                    <span>Built with: TensorFlow • Transformers • Flask • Google Vision API</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+    <script src="js/image-upload.js"></script>
+    <script src="js/recipe-display.js"></script>
+</body>
+</html>
